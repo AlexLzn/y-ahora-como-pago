@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-plum: #2b1838;
+  --color-plum2: #3d2450;
+  --color-rosa: #e2337d;
+  --color-rosa2: #b62262;
+  --color-turq: #13a5a0;
+  --color-turq2: #0d7f7b;
+  --color-oro: #ffb000;
+  --color-paper: #fff8ef;
+  --color-ink: #2b1838;
+  --color-mute: #6b5a6e;
+  --font-display: 'Baloo 2', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+}
+
+:root { color-scheme: dark; }
+:root[data-theme=light], :root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: #2b1838;
+  color: #fff8ef;
+  font: 16px/1.5 var(--font-body);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid #ffb000; outline-offset: 3px; }
+
+/* textura de fondo: rombos de talavera muy sutiles */
+.talavera {
+  background-color: #2b1838;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(255,176,0,.07) 0 3px, transparent 4px),
+    linear-gradient(45deg, rgba(255,255,255,.025) 25%, transparent 25% 75%, rgba(255,255,255,.025) 75%),
+    linear-gradient(-45deg, rgba(255,255,255,.025) 25%, transparent 25% 75%, rgba(255,255,255,.025) 75%);
+  background-size: 36px 36px, 36px 36px, 36px 36px;
+}
+
+.card-shadow { box-shadow: 0 6px 0 rgba(0,0,0,.25), 0 18px 40px -18px rgba(0,0,0,.6); }
+.btn-3d { box-shadow: 0 5px 0 var(--sh, #b62262); transition: transform .12s, box-shadow .12s; }
+.btn-3d:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--sh, #b62262); }
+.btn-3d:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--sh, #b62262); }
+
+@keyframes enter { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes drift { from { transform: translateX(-30px); } to { transform: translateX(40px); } }
+@keyframes sway { 0%,100% { transform: rotate(-.6deg); } 50% { transform: rotate(.6deg); } }
+@keyframes twinkle { 0%,100% { opacity: .9; } 50% { opacity: .35; } }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes coin { 0%,100% { transform: translateY(0) scaleX(1); } 50% { transform: translateY(-14px) scaleX(.4); } }
+@keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-4px) rotate(-1deg); } 40% { transform: translateX(4px) rotate(1deg); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+@keyframes floatup { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes rain { from { transform: translateY(-40px); } to { transform: translateY(40px); } }
+@keyframes drive { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-10px); } }
+@keyframes steam { 0% { opacity: 0; transform: translateY(6px); } 50% { opacity: .8; } 100% { opacity: 0; transform: translateY(-10px); } }
+@keyframes alarm { 0%,100% { box-shadow: 0 0 0 0 rgba(226,51,125,.7); } 50% { box-shadow: 0 0 0 14px rgba(226,51,125,0); } }
+@keyframes flash { 0% { background-color: rgba(255,176,0,.45); } 100% { background-color: transparent; } }
+
+.enter { animation: enter .45s cubic-bezier(.2,.8,.2,1) both; }
+.pop { animation: pop .5s cubic-bezier(.2,.8,.2,1) both; transform-box: fill-box; transform-origin: center; }
+.drift { animation: drift 18s ease-in-out infinite alternate; }
+.sway { animation: sway 4s ease-in-out infinite; transform-origin: 50% 0; }
+.twinkle { animation: twinkle 2.4s ease-in-out infinite; }
+.bob { animation: bob 3s ease-in-out infinite; }
+.coin { animation: coin 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.shake { animation: shake .6s ease-in-out infinite; transform-box: fill-box; }
+.pulse { animation: pulse 1s ease-in-out infinite; }
+.floatup { animation: floatup 2.2s ease-in-out infinite; }
+.rain { animation: rain .5s linear infinite; }
+.drive { animation: drive 3s ease-in-out infinite; }
+.steam { animation: steam 2s ease-in-out infinite; }
+.alarm { animation: alarm 1.4s ease-out infinite; }
+.flash { animation: flash .9s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
